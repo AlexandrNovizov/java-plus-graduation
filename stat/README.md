@@ -20,7 +20,7 @@
 **Формула косинусного сходства**
 
 $$
-\operatorname{similarity}(A, B) = \frac{S_{\min}(A, B)}{\sqrt{S_A} \cdot \sqrt{S_B}}
+similarity(A, B) = \frac{S_{\min}(A, B)}{\sqrt{S_A} \cdot \sqrt{S_B}}
 $$
 Числитель — это сумма минимальных весов для двух мероприятий А и B:
 $$
@@ -56,7 +56,7 @@ $$
    $$
    * Теперь можно пересчитать косинусное сходство между мероприятиями A и B:
      $$
-     \operatorname{similarity}(A, B)_{\text{new}} = \frac{S_{\min}(A, B)_{\text{new}}}{\sqrt{S_{A\,\text{new}}} \cdot \sqrt{S_{B\,\text{old}}}}
+     similarity(A, B)_{\text{new}} = \frac{S_{\min}(A, B)_{\text{new}}}{\sqrt{S_{A\,\text{new}}} \cdot \sqrt{S_{B\,\text{old}}}}
      $$
 
 [analyzer](/analyzer) вытаскивает данные из Kafka и сравнивает с сохраненными. Если значение выросло - перезаписывает старое новым. Также [analyzer](/analyzer) способен предсказывать оценку пользователя мероприятию на основании имеющихся данных.
@@ -69,7 +69,7 @@ $$
 
 Запишем формальную формулу предсказания оценки:
 $$
-\hat{r}_{u,p} = \frac{\sum_{i_q \in N^k(i_p)} \operatorname{sim}(i_p, i_q) \cdot r_{u,q}}{\sum_{i_q \in N^k(i_p)} \operatorname{sim}(i_p, i_q)}
+\hat{r}_{u,p} = \frac{\sum_{i_q \in N^k(i_p)} sim(i_p, i_q) \cdot r_{u,q}}{\sum_{i_q \in N^k(i_p)} sim(i_p, i_q)}
 $$
 В этой формуле:
 
@@ -77,6 +77,6 @@ $ \hat{r}_{u,p} $ - предсказанная оценка пользовате
 
 $ N^k(i_p) $ - множество из $ k $ объектов, наиболее похожих на $ i_p $ (соседи по подобию)
 
-$ \operatorname{sim}(i_p, i_q) $ - мера подобия объектов $ i_p $ и $ i_q $, рассчитанная по формуле косинусного сходства
+$ sim(i_p, i_q) $ - мера подобия объектов $ i_p $ и $ i_q $, рассчитанная по формуле косинусного сходства
 
 $ r_{u,q} $ - реальная оценка, которую пользователь $ u $ уже дал объекту $ i_q $
